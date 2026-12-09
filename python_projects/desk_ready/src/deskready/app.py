@@ -11,12 +11,19 @@ def main():
     label=tk.Label(root, text="Hello!", font=("Arial",16)) #frame specifies which window this label belongs to
     label.pack(pady=20)
 
+    #Action to perform when either the apps or urls button is clicked
+    def open_new_window():
+        new_window = tk.Toplevel(root) #Create a new window
+        new_window.title("New Window")
+        new_window.geometry("250x150")
+        tk.Label(new_window, text="This is a new window").pack(pady=20)
+
     #Button for apps window
-    apps_button = tk.Button(root, text="Apps", font=("Arial",12))
+    apps_button = tk.Button(root, text="Apps", command=open_new_window, font=("Arial",12))
     apps_button.pack(pady=10)
 
     #button for URLs window
-    urls_button = tk.Button(root, text="URLs", font=("Arial",12))
+    urls_button = tk.Button(root, text="URLs", command=open_new_window, font=("Arial",12))
     urls_button.pack(pady=10)
 
     root.mainloop() #Eventloop required to keep the app interactive
