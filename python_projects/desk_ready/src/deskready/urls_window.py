@@ -15,3 +15,9 @@ def open_urls_window(root):
 
     for url in SAMPLE_URLS:
         listbox.insert(tk.END,url)
+
+    launch_button = tk.Button(new_window, text="Launch", font=("Arial",12))
+    launch_button.pack(pady=10)
+
+    edit_button = tk.Button(new_window, text="Edit", font=("Arial",12))
+    edit_button.pack(pady=10)
