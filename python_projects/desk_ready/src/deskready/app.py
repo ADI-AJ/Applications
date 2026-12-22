@@ -13,9 +13,6 @@ def main():
     label=tk.Label(root, text="Hello!", font=("Arial",16)) #frame specifies which window this label belongs to
     label.pack(pady=20)
 
-    #Predefining the urls
-    SAMPLE_URLS = ["https://github.com","https://leetcode.com","https://news.google.com/"]
-
     #Button for apps window
     apps_button = tk.Button(root, text="Apps", command=lambda: open_apps_window(root), font=("Arial",12))
     apps_button.pack(pady=10)
