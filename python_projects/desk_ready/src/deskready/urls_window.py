@@ -46,9 +46,9 @@ def open_edit_window(url_window, listbox, index=None):
     url_text = tk.Entry(edit_window, width=30)
     url_text.pack()
 
-    #Schedule text
-    schedule_label = tk.Label(edit_window, text="Schedule", font=("Arial",16))
-    schedule_label.pack(pady=20)
+    # #Schedule text
+    # schedule_label = tk.Label(edit_window, text="Schedule", font=("Arial",16))
+    # schedule_label.pack(pady=20)
 
     if index is not None:
         name_text.insert(tk.END, urls_list[index]["name"])
