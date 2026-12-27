@@ -10,11 +10,21 @@ def launch_all():
     for url in urls_list:
         webbrowser.open_new_tab(url["url"])
 
-def save_urls(url_window, edit_window, name, url):
-    urls_list.append({"name":name, "url":url})
+def refresh_list(listbox):
+    listbox.delete(0,tk.END) #Clear the old list
+    for url in urls_list:
+        listbox.insert(tk.END,url["name"])
+
+
+def save_urls(listbox, edit_window, name, url, index):
+
+    if index!=None:
+        print(index, name, url)
+        urls_list[index]={"name":name,"url":url}
+    else:
+        urls_list.append({"name":name, "url":url})
+    refresh_list(listbox)
     edit_window.destroy()
-    url_window.destroy()
-    open_urls_window()
 
 
 def open_edit_window(url_window, listbox, index=None):
@@ -45,7 +55,7 @@ def open_edit_window(url_window, listbox, index=None):
         url_text.insert(tk.END, urls_list[index]["url"])
 
     #Button for saving
-    save_button = tk.Button(edit_window, text="Save", command=lambda: save_urls(url_window, edit_window, name_text.get(),url_text.get()), font=("Arial",12))
+    save_button = tk.Button(edit_window, text="Save", command=lambda: save_urls(listbox, edit_window, name_text.get(),url_text.get(),index), font=("Arial",12))
     save_button.pack(pady=10)
 
 #Action to perform when either the apps or urls button is clicked
