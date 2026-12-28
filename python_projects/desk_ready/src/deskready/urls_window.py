@@ -10,6 +10,7 @@ def launch_all():
     for url in urls_list:
         webbrowser.open_new_tab(url["url"])
 
+#Refresh
 def refresh_list(listbox):
     listbox.delete(0,tk.END) #Clear the old list
     for url in urls_list:
@@ -58,6 +59,9 @@ def open_edit_window(url_window, listbox, index=None):
     save_button = tk.Button(edit_window, text="Save", command=lambda: save_urls(listbox, edit_window, name_text.get(),url_text.get(),index), font=("Arial",12))
     save_button.pack(pady=10)
 
+def delete_urls(cs):
+    print(cs)
+
 #Action to perform when either the apps or urls button is clicked
 def open_urls_window(root):
 
@@ -66,11 +70,13 @@ def open_urls_window(root):
     url_window.geometry("400x500")
 
     #Display URLs as list
-    listbox = tk.Listbox(url_window)
+    listbox = tk.Listbox(url_window, selectmode="multiple", exportselection=False)
     listbox.pack(pady=20)
 
     for url in urls_list:
         listbox.insert(tk.END,url["name"])
+
+    cs = listbox.curselection()
 
     def on_double(event): 
         cs = listbox.curselection()
@@ -87,3 +93,6 @@ def open_urls_window(root):
     add_button = tk.Button(url_window, text="Add", command=lambda: open_edit_window(url_window,listbox), font=("Arial",12))
     add_button.pack(pady=10)
 
+    #Button for deleting sites
+    delete_button = tk.Button(url_window, text="Delete",command=delete_urls(cs), font=("Arial",12))
+    delete_button.pack(pady=10)
