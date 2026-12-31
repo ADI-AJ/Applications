@@ -1,10 +1,26 @@
 import tkinter as tk
 import webbrowser
+import json
 
 #The urls
 # urls_list = [{"name":"Github","url":"https://github.com"},{"name":"Leetcode","url":"https://leetcode.com"},{"name":"Google news","url":"https://news.google.com/"}]
-urls_list = {"Github":"https://github.com","Leetcode":"https://leetcode.com","Google news":"https://news.google.com/"}
+# urls_list = {"Github":"https://github.com","Leetcode":"https://leetcode.com","Google news":"https://news.google.com/"}
 # urls_list=[]
+
+#Function to make sure json file is in sync with any changes made the the urls_list dictionary
+def json_sync():
+    with open('python_projects/desk_ready/data/url_data.json','w') as f:
+        json.dump(urls_list,f)
+        
+#if json files exits it urls_list dictionary will be created with the existing details or will create a the dictionary and file
+try:
+    with open('python_projects/desk_ready/data/url_data.json') as json_file:
+        urls_list = json.load(json_file)
+    print(urls_list, "from try")
+except:
+    urls_list = {}
+    print(urls_list, "from except")
+    json_sync()
 
 #Function to launch all urls
 def launch_all():
@@ -26,6 +42,7 @@ def save_urls(listbox, edit_window, name, url, url_name):
         urls_list[name]=url
     else:
         urls_list[name] = url
+    json_sync()
     refresh_list(listbox)
     edit_window.destroy()
 
@@ -65,6 +82,7 @@ def delete_urls(listbox):
     to_delete = [listbox.get(i) for i in listbox.curselection()]
     for url_name in to_delete:
         urls_list.pop(url_name,None)
+    json_sync()
     refresh_list(listbox)
 
 #Action to perform when either the apps or urls button is clicked
